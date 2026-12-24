@@ -1,0 +1,12 @@
+# GitLab runs this on every push, through "CI/CD for external repositories", and posts the result on the GitHub commit.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web" # not again for a pull request: its commits ran as pushes
+
+checks:
+  image: node:24
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm run lint
+    - pnpm run build
