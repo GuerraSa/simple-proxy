@@ -1,0 +1,12 @@
+# GitLab runs this on every push, through "CI/CD for external repositories", and posts the result on the GitHub commit.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web" # not again for a pull request: its commits ran as pushes
+
+checks:
+  image: node:24
+  script:
+    - npm install -g pnpm@10 # the lock file is from 10; 12 no longer reads package.json's overrides
+    - pnpm install --frozen-lockfile
+    # No `pnpm run lint` yet: it reports 136 formatting errors in the code as it is (`pnpm run lint:fix` corrects them).
+    - pnpm run build
