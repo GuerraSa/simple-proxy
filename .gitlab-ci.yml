@@ -6,7 +6,7 @@ workflow:
 checks:
   image: node:24
   script:
-    - corepack enable
+    - npm install -g pnpm@10 # the lock file is from 10; 12 no longer reads package.json's overrides
     - pnpm install --frozen-lockfile
     - pnpm run lint
     - pnpm run build
